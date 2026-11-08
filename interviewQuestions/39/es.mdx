@@ -1,0 +1,61 @@
+---
+meta:
+    title: "Explica el uso de las funciones hash en SQL"
+    description: "Las funciones hash en SQL convierten los datos en cadenas de longitud fija por motivos de seguridad e integridad. Descubre cómo usar el hashing para guardar contraseñas y optimizar búsquedas."
+---
+
+Las funciones hash en SQL se usan para convertir datos de entrada de longitud arbitraria en una cadena de longitud fija.
+Esta conversión se llama **hashing** y se usa mucho para garantizar la seguridad y la integridad de los datos y para optimizar las operaciones de comparación y búsqueda.
+
+## Principales usos de las funciones hash en SQL:
+
+### 1. Almacenamiento de contraseñas
+
+- En lugar de guardar las contraseñas en texto plano, se guardan como hashes. Esto aumenta la seguridad, porque incluso si la base de datos se ve comprometida, los atacantes no podrán recuperar las contraseñas originales.
+- Se usan funciones hash criptográficas como `SHA-256`, `SHA-512` y otras.
+
+### 2. Comprobación de la integridad de los datos
+
+Las funciones hash permiten saber si los datos se han modificado. Si calculas el hash de los datos originales y lo comparas con el hash actual, puedes detectar los cambios.
+
+### 3. Indexación y optimización de búsquedas
+
+Los valores hash pueden usarse para comparar rápidamente grandes volúmenes de datos o para crear índices que aceleren las búsquedas.
+
+### 4. Generación de identificadores únicos
+
+El hashing ayuda a generar identificadores únicos para los registros a partir de su contenido.
+
+## Ejemplo de uso de funciones hash en SQL:
+
+```sql
+-- Creamos la tabla de usuarios
+CREATE TABLE Users (
+    UserID INT PRIMARY KEY,
+    Username VARCHAR(50) NOT NULL,
+    PasswordHash VARBINARY(512) NOT NULL
+);
+
+-- Al añadir un usuario nuevo, calculamos el hash de su contraseña
+INSERT INTO Users (UserID, Username, PasswordHash)
+VALUES (1, 'user1', HASHBYTES('SHA2_512', 'password123'));
+
+-- Comprobamos si la contraseña introducida coincide con el hash de la base de datos
+SELECT UserID FROM Users
+WHERE Username = 'user1' AND PasswordHash = HASHBYTES('SHA2_512', 'password123');
+```
+
+## Recomendaciones y particularidades
+
+### Elección de la función hash
+
+- Da preferencia a algoritmos más modernos y robustos, como `SHA-256` o `SHA-512`.
+- Evita funciones obsoletas como `MD5` o `SHA1`, porque tienen vulnerabilidades conocidas.
+
+### Almacenamiento seguro
+
+Guarda los hashes en formato binario (`VARBINARY`) en lugar de como cadena (`VARCHAR`) para conservar la precisión y ahorrar espacio.
+
+### El hash es irreversible
+
+Recuerda que el hashing es una función unidireccional: no es posible recuperar los datos originales a partir del hash.

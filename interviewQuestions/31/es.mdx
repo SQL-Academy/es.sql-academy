@@ -1,0 +1,29 @@
+---
+meta:
+    title: "¿Qué es FOREIGN KEY y cómo garantiza la integridad de los datos?"
+    description: "FOREIGN KEY en SQL establece una relación entre tablas y garantiza la integridad de los datos, asegurando que los valores de la clave foránea coincidan con valores existentes."
+---
+
+> Una **FOREIGN KEY** (clave foránea) es una restricción que establece una relación entre
+> una columna o un conjunto de columnas de una tabla y una o varias columnas de otra tabla (normalmente, su clave primaria).
+
+Garantiza la integridad referencial, asegurando que los valores de la columna de clave foránea coincidan con valores existentes en la tabla relacionada.
+
+## Cómo se garantiza la integridad de los datos:
+
+- **Se impide insertar datos incorrectos.**
+  No puedes insertar un valor en la columna de clave foránea si ese valor no existe en la tabla relacionada.
+
+- **Se restringe la eliminación de registros relacionados.**
+  No puedes eliminar un registro de la tabla padre si hay registros de la tabla hija que hacen referencia a él, salvo que tomes medidas adicionales.
+
+### Ejemplo de clave foránea:
+
+```sql
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    DepartmentID INT,
+    FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID)
+);
+```

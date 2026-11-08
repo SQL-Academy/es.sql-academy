@@ -1,0 +1,44 @@
+---
+meta:
+    title: "¿Qué son las funciones de agregación? Pon ejemplos"
+    description: "Las funciones de agregación en SQL calculan valores sobre un conjunto de filas. Descubre cómo usar COUNT, SUM, AVG, MAX y MIN para analizar datos."
+---
+
+Las funciones de agregación realizan cálculos sobre un conjunto de valores y devuelven un único valor.
+A menudo se usan junto con `GROUP BY`.
+
+## Funciones de agregación principales
+
+- `COUNT()`: cuenta el número de filas.
+- `SUM()`: calcula la suma de los valores.
+- `AVG()`: calcula el valor medio.
+- `MAX()`: encuentra el valor máximo.
+- `MIN()`: encuentra el valor mínimo.
+
+## Ejemplos de uso
+
+1. Contar el número de empleados:
+
+```sql
+SELECT COUNT(*) FROM employees;
+```
+
+2. Salario medio por departamento:
+
+```sql
+SELECT department_id, AVG(salary) AS average_salary
+FROM employees
+GROUP BY department_id;
+```
+
+3. Salario máximo de la empresa:
+
+```sql
+SELECT MAX(salary) FROM employees;
+```
+
+4. Ventas totales del mes:
+
+```sql
+SELECT SUM(amount) FROM sales WHERE sale_date BETWEEN '2023-01-01' AND '2023-01-31';
+```

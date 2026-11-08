@@ -1,0 +1,31 @@
+---
+meta:
+    title: "Explica el concepto de CTE (Common Table Expression)"
+    description: "Una CTE (Common Table Expression) es un conjunto de resultados temporal que mejora la legibilidad y la estructura de las consultas SQL complejas. Descubre cómo usar las CTE y sus ventajas."
+---
+
+> Una **CTE (Common Table Expression)** es un conjunto de resultados temporal con nombre,
+> definido dentro de una consulta SQL con la palabra clave `WITH`.
+
+Mejora la legibilidad y la estructura de las consultas complejas.
+
+## Sintaxis
+
+```sql
+WITH CTEName (column1, column2, ...)
+AS (
+    -- Tu consulta
+    SELECT ...
+)
+SELECT * FROM CTEName;
+```
+
+## Ventajas de las CTE
+
+- Mejoran la legibilidad del código.
+- Permiten dividir las consultas complejas en partes lógicas.
+- Admiten consultas recursivas (CTE recursivas).
+
+Tienes una explicación detallada de cómo funcionan las CTE <a href="https://sql-academy.org/es/guide/operator-with" target="_blank">en nuestro curso</a>.
+
+Tienes un análisis detallado del tema con ejemplos en el artículo [«CTE en SQL: qué es una Common Table Expression, con recursión»](https://sql-academy.org/es/blog/sql-cte).

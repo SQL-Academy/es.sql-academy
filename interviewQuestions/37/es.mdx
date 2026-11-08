@@ -1,0 +1,54 @@
+---
+meta:
+    title: "¿Cómo se implementa una relación de muchos a muchos en SQL?"
+    description: "Las relaciones de muchos a muchos en SQL se implementan con una tabla intermedia con claves foráneas. Descubre con ejemplos cómo crear estas relaciones entre tablas."
+---
+
+Las relaciones de **muchos a muchos** en las bases de datos relacionales aparecen
+cuando un registro de la primera tabla puede corresponder a varios registros de la segunda, y viceversa.
+
+En SQL, estas relaciones se implementan con una tabla intermedia (también llamada tabla de relación o tabla de unión),
+que conecta las dos tablas principales mediante claves foráneas.
+
+## Cómo implementar una relación de muchos a muchos en SQL
+
+- **Crea las dos tablas principales** que quieres relacionar.
+- **Crea una tabla intermedia** con claves foráneas que apunten a las claves primarias de ambas tablas principales.
+- **Define las claves foráneas y una clave primaria compuesta** en la tabla intermedia para garantizar la integridad referencial y que cada par de la relación sea único.
+
+## Ejemplo de implementación
+
+Imagina un escenario con las tablas `Student` (estudiantes) y `Course` (cursos),
+en el que un estudiante puede matricularse en varios cursos
+y un curso puede tener varios estudiantes.
+
+- Crear la tabla de estudiantes:
+    ```sql
+    CREATE TABLE Student (
+        StudentID INT PRIMARY KEY,
+        Name VARCHAR(100)
+    );
+    ```
+- Crear la tabla de cursos:
+    ```sql
+    CREATE TABLE Course (
+        CourseID INT PRIMARY KEY,
+        Title VARCHAR(100)
+    );
+    ```
+- Crear la tabla intermedia para establecer la relación de muchos a muchos:
+    ```sql
+    CREATE TABLE StudentCourse (
+        StudentID INT,
+        CourseID INT,
+        PRIMARY KEY (StudentID, CourseID),
+        FOREIGN KEY (StudentID) REFERENCES Student(StudentID),
+        FOREIGN KEY (CourseID) REFERENCES Course(CourseID)
+    );
+    ```
+
+Resultado:
+
+- La **tabla intermedia** `StudentCourse` contiene pares de `StudentID` y `CourseID` que representan las relaciones entre estudiantes y cursos.
+- La **clave primaria compuesta** (`StudentID`, `CourseID`) garantiza que cada par sea único y evita relaciones duplicadas.
+- Las **claves foráneas** garantizan la integridad de los datos al hacer referencia a los registros correspondientes de las tablas `Student` y `Course`.

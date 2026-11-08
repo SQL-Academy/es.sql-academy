@@ -1,0 +1,34 @@
+---
+meta:
+    title: "¿Cómo se añade una columna nueva a una tabla existente?"
+    description: "La sentencia ALTER TABLE con la cláusula ADD te permite añadir una columna nueva a una tabla existente. Descubre cómo añadir una columna con su tipo de datos y sus restricciones."
+---
+
+Para eso se usa la sentencia `ALTER TABLE` con la cláusula `ADD`, que añade una columna nueva a la tabla.
+
+## Sintaxis
+
+```sql
+ALTER TABLE table_name
+ADD column_name data_type [constraints];
+```
+
+## Ejemplo
+
+Supongamos que tenemos la tabla `employees` y queremos añadir la columna `email` de tipo `VARCHAR(255)`.
+
+```sql
+ALTER TABLE employees
+ADD email VARCHAR(255);
+```
+
+Añadir una columna con la restricción `NOT NULL` y un valor por defecto:
+
+```sql
+ALTER TABLE employees
+ADD date_of_birth DATE NOT NULL DEFAULT '1900-01-01';
+```
+
+**Particularidad**\
+Si añades una columna con la restricción `NOT NULL` y la tabla ya contiene datos,
+tienes que indicar un valor por defecto; si no, obtendrás un error.

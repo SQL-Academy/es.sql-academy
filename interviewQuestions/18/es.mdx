@@ -1,0 +1,38 @@
+---
+meta:
+    title: "¿Cómo optimizar el rendimiento de las consultas SQL?"
+    description: "Optimizar las consultas SQL implica usar índices, evitar SELECT *, optimizar JOIN y WHERE, limitar los resultados y analizar el plan de ejecución de las consultas."
+---
+
+**Usa índices:**
+
+- Crea índices sobre las columnas que aparecen a menudo en `WHERE`, `JOIN` y `ORDER BY`.
+- Evita los índices redundantes.
+
+**Evita `SELECT *`:**
+
+- Selecciona solo las columnas que necesitas.
+- Así se reduce el volumen de datos transferidos.
+
+**Optimiza las condiciones de `JOIN` y `WHERE`:**
+
+- Usa la igualdad (=) en lugar de la desigualdad siempre que puedas.
+- Evita funciones y cálculos sobre columnas indexadas dentro de las condiciones.
+
+**Limita los resultados (`LIMIT`):**
+
+- Limita el número de filas devueltas si no necesitas todos los datos.
+
+**Evita subconsultas cuando puedas usar un JOIN:**
+
+- Sustituye las subconsultas correlacionadas por `JOIN` o `EXISTS`.
+
+**Cachea los datos que se usan a menudo:**
+
+- Usa vistas materializadas o caché a nivel de aplicación.
+
+**Perfila y analiza las consultas:**
+
+- Usa herramientas (`EXPLAIN`, `EXPLAIN PLAN`) para analizar el plan de ejecución de las consultas.
+
+Tienes un análisis detallado del tema con ejemplos en el artículo [«Optimización de consultas SQL: 10 formas de acelerar una consulta lenta»](https://sql-academy.org/es/blog/sql-query-optimization).

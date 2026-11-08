@@ -1,0 +1,36 @@
+---
+meta:
+    title: "¿Qué es un Self-Join y cuándo se usa?"
+    description: "Un Self-Join en SQL combina una tabla consigo misma, algo útil para trabajar con jerarquías y comparar filas. Descubre cómo y cuándo usar un Self-Join."
+---
+
+> Un **Self-Join** es un tipo de combinación en SQL en el que una tabla se combina consigo misma.
+> Es útil cuando necesitas comparar filas de una misma tabla entre sí o procesar datos jerárquicos.
+
+## Cuándo se usa un Self-Join:
+
+- **Estructuras jerárquicas.**
+  Por ejemplo, en una tabla de empleados donde cada empleado puede tener un responsable
+  que también es empleado y está en la misma tabla.
+- **Comparación de registros.**
+  Para encontrar duplicados o comparar valores entre distintas filas de una misma tabla.
+
+## Ejemplo
+
+| employeeId | name    | managerId |
+| ---------- | ------- | --------- |
+| 1          | John    | null      |
+| 2          | Michail | 1         |
+| 3          | Alisa   | 1         |
+| 4          | Max     | 2         |
+
+Para obtener la lista de empleados con sus responsables:
+
+```sql
+SELECT e.name AS Employee, m.name AS Manager
+FROM Employee e
+LEFT JOIN Employee m ON e.managerId = m.employeeId;
+```
+
+En esta consulta combinamos la tabla `Employee` consigo misma
+para emparejar a cada empleado con su responsable.

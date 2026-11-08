@@ -1,0 +1,36 @@
+---
+meta:
+    title: "¿Qué es una tabla temporal en SQL?"
+    description: "Una tabla temporal en SQL solo existe durante la sesión y se elimina automáticamente cuando esta termina. Descubre cómo crear y usar tablas temporales."
+---
+
+> Una **tabla temporal** es una tabla que solo existe dentro de la sesión
+> o conexión actual y se elimina automáticamente cuando termina la sesión o se cierra la conexión.
+
+## Crear una tabla temporal
+
+```sql
+CREATE TEMPORARY TABLE TempTable (
+    id INT,
+    name VARCHAR(100)
+);
+```
+
+### Usar una tabla temporal
+
+```sql
+-- Insertar datos en la tabla temporal
+INSERT INTO #TempTable (id, name)
+VALUES (1, 'Iván'), (2, 'Pedro');
+
+-- Leer datos de la tabla temporal
+SELECT * FROM #TempTable;
+
+-- La tabla temporal se eliminará automáticamente al terminar la sesión
+```
+
+## Para qué se usa una tabla temporal
+
+- Guardar resultados intermedios en consultas complejas.
+- Procesar grandes volúmenes de datos en operaciones por lotes.
+- Evitar conflictos cuando varios usuarios trabajan a la vez.

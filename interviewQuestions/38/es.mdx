@@ -1,0 +1,48 @@
+---
+meta:
+    title: "¿Cómo funcionan los comandos REVOKE y GRANT?"
+    description: "Los comandos GRANT y REVOKE en SQL gestionan los permisos de acceso a los objetos de la base de datos. Descubre con ejemplos cómo conceder y revocar privilegios a los usuarios."
+---
+
+Los comandos `GRANT` y `REVOKE` en SQL se usan para gestionar los permisos de acceso de los usuarios
+a los objetos de la base de datos.
+Te permiten conceder o revocar privilegios concretos a usuarios o roles, lo que garantiza la seguridad y el control sobre quién puede hacer qué en la base de datos.
+
+## GRANT
+
+El comando `GRANT` concede a usuarios o roles determinados privilegios sobre los objetos de la base de datos.
+
+### Sintaxis:
+
+```sql
+GRANT privileges ON object TO user [WITH GRANT OPTION];
+```
+
+- `privileges`: las acciones permitidas (por ejemplo, SELECT, INSERT, UPDATE, DELETE, ALL PRIVILEGES).
+- `object`: base de datos, tabla, vista, procedimiento, etc.
+- `user`: nombre del usuario o del rol al que se conceden los permisos.
+- `WITH GRANT OPTION` (opcional): permite a quien recibe los privilegios transmitirlos a otros usuarios.
+
+**Ejemplo:**\
+Así puedes conceder al usuario `user1` permiso para seleccionar datos de la tabla `employees`:
+
+```sql
+GRANT SELECT ON employees TO user1;
+```
+
+## REVOKE
+
+El comando `REVOKE` retira a usuarios o roles los privilegios concedidos anteriormente.
+
+### Sintaxis:
+
+```sql
+REVOKE privileges ON object FROM user;
+```
+
+**Ejemplo:**\
+Retirar al usuario `user1` el permiso para seleccionar datos de la tabla `employees`:
+
+```sql
+REVOKE SELECT ON employees FROM user1;
+```

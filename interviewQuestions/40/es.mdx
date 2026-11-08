@@ -1,0 +1,78 @@
+---
+meta:
+    title: "¿Cómo funciona un trigger de SQL?"
+    description: "Un trigger de SQL es un procedimiento almacenado que se ejecuta automáticamente ante eventos INSERT, UPDATE o DELETE. Descubre cómo usar triggers para registrar cambios y mantener la integridad de los datos."
+---
+
+## Qué es un trigger de SQL
+
+> Un **trigger de SQL** es un objeto de la base de datos, un tipo especial de procedimiento almacenado
+> que se ejecuta automáticamente cuando se produce un determinado evento en la base de datos.
+> Estos eventos pueden ser operaciones `INSERT`, `UPDATE` o `DELETE` sobre tablas o vistas.
+
+## Cómo funciona un trigger de SQL
+
+El trigger se activa automáticamente en respuesta a un evento definido (por ejemplo, cuando se añade un registro nuevo a una tabla).
+
+### Tipos de triggers
+
+- `BEFORE`: se dispara antes de ejecutar la operación.\
+  Se usa para comprobar o modificar los datos antes de guardarlos.
+- `AFTER`: se dispara después de ejecutar la operación.\
+  Suele usarse para registrar cambios o actualizar tablas relacionadas.
+- `INSTEAD OF`: sustituye el comportamiento estándar de la operación.\
+  Se usa cuando hay que redefinir la acción por defecto, por ejemplo, al trabajar con vistas.
+
+Dentro del trigger puedes acceder a los valores antiguos y nuevos de los datos mediante las pseudotablas especiales `OLD` y `NEW`.
+
+## Ejemplo de uso de un trigger
+
+Tenemos la tabla `Employees` y queremos guardar automáticamente el historial de cambios de salario de los empleados en la tabla `SalaryHistory` cada vez que se actualizan los datos.
+
+**Creación de las tablas:**
+
+```sql
+-- Tabla de empleados
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Salary DECIMAL(10, 2)
+);
+
+-- Tabla del historial de salarios
+CREATE TABLE SalaryHistory (
+    EmployeeID INT,
+    OldSalary DECIMAL(10, 2),
+    NewSalary DECIMAL(10, 2),
+    ChangeDate DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+**Creación del trigger:**
+
+```sql
+DELIMITER $$
+
+CREATE TRIGGER trg_AfterSalaryUpdate
+AFTER UPDATE ON Employees
+FOR EACH ROW
+BEGIN
+    IF OLD.Salary <> NEW.Salary THEN
+        INSERT INTO SalaryHistory (EmployeeID, OldSalary, NewSalary)
+        VALUES (NEW.EmployeeID, OLD.Salary, NEW.Salary);
+    END IF;
+END$$
+
+DELIMITER ;
+```
+
+## Cuándo usar triggers
+
+- **Registro y auditoría:**\
+  Registrar automáticamente los cambios en los datos para hacer un seguimiento de las acciones de los usuarios.
+- **Integridad de los datos:**\
+  Aplicar reglas de negocio complejas que no se pueden implementar con restricciones.
+- **Sincronización de datos:**\
+  Actualizar o modificar automáticamente las tablas relacionadas cuando cambian los datos.
+- **Cálculo de valores:**\
+  Calcular y actualizar automáticamente datos agregados o derivados.

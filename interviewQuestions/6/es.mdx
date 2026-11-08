@@ -1,0 +1,34 @@
+---
+meta:
+    title: "¿Qué es una subconsulta (subquery) y cuándo se usa?"
+    description: "Una subconsulta (subquery) en SQL es una consulta anidada que se usa para filtrar datos, seleccionarlos o crear tablas virtuales. Descubre cuándo y cómo aplicarla."
+---
+
+> Una subconsulta es una consulta SQL anidada dentro de otra consulta. Se usa para realizar operaciones cuyo resultado necesita la consulta principal.
+
+## Casos de uso de las subconsultas:
+
+- **Filtrado de datos**: usar los resultados de una subconsulta en las condiciones `WHERE` o `HAVING`.
+- **Selección de datos**: usar una subconsulta en la lista de columnas seleccionadas.
+- **Creación de tablas virtuales**: usar una subconsulta en la cláusula `FROM`.
+
+## Ejemplos:
+
+1. Subconsulta en `WHERE`:
+
+```sql
+SELECT name
+FROM employees
+WHERE department_id = (SELECT id FROM departments WHERE name = 'IT');
+```
+
+2. Subconsulta en `FROM`:
+
+```sql
+SELECT sub.department, COUNT(*)
+FROM (
+    SELECT department_id AS department
+    FROM employees
+) sub
+GROUP BY sub.department;
+```

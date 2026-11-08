@@ -1,0 +1,47 @@
+---
+meta:
+    title: "Explica las diferencias entre CHAR y VARCHAR"
+    description: "CHAR guarda cadenas de longitud fija y VARCHAR, de longitud variable. Descubre cómo elegir entre CHAR y VARCHAR según los datos y el uso de memoria."
+---
+
+## CHAR(n):
+
+- Guarda cadenas de longitud fija `n`.
+- Si la cadena introducida es más corta que `n`, se rellena con espacios hasta alcanzar la longitud `n`.
+- Se usa para datos de la misma longitud (por ejemplo, códigos de país o códigos postales).
+
+## VARCHAR(n):
+
+- Guarda cadenas de longitud variable de hasta `n` caracteres.
+- En la práctica ocupa tanto espacio como caracteres tiene la cadena, más un pequeño espacio adicional para guardar la longitud.
+- Se usa para datos de texto de longitud variable.
+
+## Diferencias principales:
+
+Memoria y rendimiento:
+
+- `CHAR` siempre ocupa una cantidad fija de memoria.
+- `VARCHAR` es más eficiente en el uso de memoria, pero puede ser un poco más lento en el acceso.
+
+Uso:
+
+- `CHAR` es adecuado para datos con una longitud predecible.
+- `VARCHAR` es adecuado para datos de longitud variable.
+
+Ejemplo:
+
+```sql
+CREATE TABLE products (
+    code CHAR(10),     -- Código de producto de longitud fija
+    name VARCHAR(100)  -- Nombre de producto de longitud variable
+);
+```
+
+Inserción de datos:
+
+```sql
+INSERT INTO products (code, name)
+VALUES ('A123', 'Portátil Lenovo');
+```
+
+En la columna `code`, el valor se rellenará con espacios hasta los 10 caracteres.

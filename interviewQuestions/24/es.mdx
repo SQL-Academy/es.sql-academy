@@ -1,0 +1,31 @@
+---
+meta:
+    title: "¿Cómo se usa la expresión CASE en SQL?"
+    description: "La expresión CASE en SQL sirve para aplicar lógica condicional en las consultas. Descubre cómo usar CASE para asignar valores según condiciones."
+---
+
+La expresión `CASE` se usa para implementar lógica condicional en las consultas SQL.
+Te permite devolver valores en función de condiciones, de forma parecida a `IF-ELSE`.
+
+```sql
+CASE
+    WHEN condition1 THEN result1
+    WHEN condition2 THEN result2
+    ...
+    ELSE default_result
+END
+```
+
+## Ejemplos
+
+- Asignar categorías según el salario:
+    ```sql
+    SELECT name,
+        salary,
+        CASE
+            WHEN salary >= 80000 THEN 'Alto'
+            WHEN salary >= 50000 THEN 'Medio'
+            ELSE 'Bajo'
+        END AS salary_category
+    FROM employees;
+    ```

@@ -1,0 +1,35 @@
+---
+meta:
+    title: "¿Qué son las funciones de ventana en SQL?"
+    description: "Las funciones de ventana en SQL permiten hacer cálculos sobre un conjunto de filas sin agruparlas. Descubre cómo usar SUM, ROW_NUMBER, LAG y otras funciones de ventana."
+---
+
+> Las **funciones de ventana** son funciones que realizan cálculos sobre un conjunto
+> de filas (la ventana) relacionadas con la fila actual y devuelven un resultado para cada fila sin agrupar los datos.
+
+## Funciones de ventana principales:
+
+### Funciones de agregación:
+
+- `SUM`: calcula la suma total de los valores
+- `COUNT`: cuenta el número total de registros de la columna
+- `AVG`: calcula la media aritmética
+- `MAX`: encuentra el valor máximo
+- `MIN`: encuentra el valor mínimo
+
+### Funciones de ranking:
+
+- `ROW_NUMBER`: asigna a la fila un número consecutivo dentro de la ventana
+- `RANK`: asigna a la fila un puesto dentro de la ventana, con saltos cuando hay valores iguales
+- `DENSE_RANK`: asigna a la fila un puesto sin saltos
+
+### Funciones de desplazamiento:
+
+- `LAG`: devuelve el valor de la fila anterior
+- `LEAD`: devuelve el valor de la fila siguiente
+- `FIRST_VALUE`: devuelve el primer valor de la ventana
+- `LAST_VALUE`: devuelve el último valor de la ventana
+
+Tienes una explicación detallada de cómo funcionan las funciones de ventana <a href="https://sql-academy.org/es/guide/windows-functions" target="_blank">en nuestro curso</a>.
+
+Tienes un análisis detallado del tema con ejemplos en el artículo [«ROW_NUMBER, RANK y DENSE_RANK: las diferencias con un solo ejemplo»](https://sql-academy.org/es/blog/row-number-rank-dense-rank).

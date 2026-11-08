@@ -1,0 +1,31 @@
+---
+meta:
+    title: "¿Cómo se usa el operador LIKE y para qué sirve?"
+    description: "El operador LIKE en SQL sirve para buscar cadenas según un patrón con los caracteres % y _. Descubre cómo usar LIKE para filtrar datos."
+---
+
+El operador `LIKE` se usa en la cláusula `WHERE` para buscar cadenas que coincidan con un patrón determinado.
+En los patrones se usan caracteres comodín:
+
+- `%`: coincide con cualquier secuencia de caracteres (incluida la de longitud cero).
+- `_`: coincide con un único carácter cualquiera.
+
+## Ejemplos de uso:
+
+1. Buscar cadenas que empiezan por «A»:
+
+```sql
+SELECT * FROM employees WHERE name LIKE 'A%';
+```
+
+2. Buscar cadenas que terminan en «e»:
+
+```sql
+SELECT * FROM employees WHERE name LIKE '%e';
+```
+
+3. Buscar cadenas cuyo segundo carácter es «a»:
+
+```sql
+SELECT * FROM employees WHERE name LIKE '_a%';
+```

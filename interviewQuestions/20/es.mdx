@@ -1,0 +1,50 @@
+---
+meta:
+    title: "¿Qué es la inyección SQL y cómo protegerse de ella?"
+    description: "La inyección SQL es un método de ataque a bases de datos. Descubre cómo protegerte con consultas parametrizadas, ORM, validación de datos y restricción de permisos de acceso."
+---
+
+> La **inyección SQL** es un método de ataque a una base de datos en el que el atacante introduce
+> código SQL malicioso a través de los datos de entrada y consigue ejecutar consultas SQL no autorizadas.
+
+## Consecuencias de una inyección SQL:
+
+- Robo de datos.
+- Eliminación o modificación de datos.
+- Obtención de acceso de administrador.
+
+## Formas de protegerse de las inyecciones SQL:
+
+**1. Consultas parametrizadas (Prepared Statements):**
+
+- Usar parámetros en lugar de concatenar cadenas.
+- El SGBD escapa automáticamente los caracteres especiales.
+
+Ejemplo en Java con JDBC:
+
+```java
+String sql = "SELECT * FROM users WHERE username = ? AND password = ?";
+PreparedStatement stmt = connection.prepareStatement(sql);
+stmt.setString(1, username);
+stmt.setString(2, password);
+ResultSet rs = stmt.executeQuery();
+```
+
+**2. Usar un ORM (Object-Relational Mapping):**
+
+- Las bibliotecas ORM suelen incluir mecanismos de protección frente a inyecciones SQL.
+
+**3. Validar y filtrar los datos de entrada:**
+
+- Comprobar que los datos tienen el formato esperado.
+- Validar tanto en el servidor como en el cliente.
+
+**4. Restringir los permisos de acceso:**
+
+- Dar a los usuarios de la base de datos solo los permisos mínimos necesarios.
+- Restringir el acceso a las tablas y operaciones del sistema.
+
+**5. Usar procedimientos almacenados:**
+
+- La lógica de trabajo con los datos queda encapsulada en el procedimiento.
+- Los usuarios solo tienen acceso a los procedimientos, no a las tablas directamente.

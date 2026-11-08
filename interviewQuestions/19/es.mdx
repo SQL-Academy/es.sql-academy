@@ -1,0 +1,79 @@
+---
+meta:
+    title: "¿Qué son las restricciones (constraints) y qué tipos existen?"
+    description: "Las restricciones en SQL garantizan la integridad de los datos. Conoce NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK y DEFAULT para tener datos fiables en tus tablas."
+---
+
+Las **restricciones** garantizan la integridad y la fiabilidad de los datos de una tabla definiendo reglas para los valores de las columnas.
+
+Tipos de restricciones:
+
+**NOT NULL:**
+
+- Prohíbe guardar valores `NULL` en la columna.
+
+Ejemplo:
+
+```sql
+CREATE TABLE products (
+    product_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+```
+
+**UNIQUE:**
+
+- Garantiza que los valores de una columna o de un grupo de columnas sean únicos.
+
+Ejemplo:
+
+```sql
+CREATE TABLE users (
+    user_id INT PRIMARY KEY,
+    email VARCHAR(100) UNIQUE
+);
+```
+
+**PRIMARY KEY:**
+
+- Combinación de `NOT NULL` y `UNIQUE`.
+- Identifica cada registro de la tabla.
+
+**FOREIGN KEY:**
+
+- Garantiza la integridad referencial entre tablas.
+- El valor tiene que coincidir con un valor existente de la clave primaria de la tabla relacionada.
+
+Ejemplo:
+
+```sql
+CREATE TABLE orders (
+    order_id INT PRIMARY KEY,
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+```
+
+**CHECK:**
+
+- Define una condición que deben cumplir los valores de la columna.
+
+Ejemplo:
+
+```sql
+CREATE TABLE employees (
+    id INT PRIMARY KEY,
+    age INT CHECK (age >= 18)
+);
+```
+
+**DEFAULT:**
+
+- Establece un valor por defecto para la columna si no se indica ninguno al insertar.
+
+```sql
+CREATE TABLE tasks (
+    task_id INT PRIMARY KEY,
+    status VARCHAR(20) DEFAULT 'Pending'
+);
+```

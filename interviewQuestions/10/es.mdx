@@ -1,0 +1,35 @@
+---
+meta:
+    title: "¿Cuáles son las principales diferencias entre DELETE y TRUNCATE?"
+    description: "DELETE elimina registros concretos con una condición WHERE; TRUNCATE borra todos los registros de la tabla sin posibilidad de recuperarlos. Descubre las diferencias clave entre estos comandos."
+---
+
+## DELETE:
+
+- Elimina los registros seleccionados de una tabla.
+- Puedes usar la condición `WHERE` para eliminar registros concretos.
+- La operación se registra fila a fila en el log de transacciones.
+- Se disparan los triggers `ON DELETE`.
+- Es más lenta que `TRUNCATE`.
+
+Ejemplo:
+
+```sql
+DELETE FROM employees WHERE salary < 30000;
+```
+
+## TRUNCATE:
+
+- Elimina todos los registros de la tabla sin posibilidad de recuperarlos con `ROLLBACK` (en la mayoría de los SGBD).
+- No se puede usar `WHERE`.
+- La operación es más rápida porque no se registra fila a fila.
+- Reinicia los identificadores (si se usa autoincremento).
+- Los triggers no se disparan.
+
+Ejemplo:
+
+```sql
+TRUNCATE TABLE employees;
+```
+
+Tienes un análisis detallado del tema con ejemplos en el artículo [«TRUNCATE, DELETE y DROP: en qué se diferencian y cuál elegir»](https://sql-academy.org/es/blog/sql-truncate-delete-drop).

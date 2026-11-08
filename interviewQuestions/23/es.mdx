@@ -1,0 +1,61 @@
+---
+meta:
+    title: "¿Qué es NULL y cómo se trabaja con él en SQL?"
+    description: "NULL en SQL indica la ausencia de datos. Descubre cómo trabajar con NULL usando los operadores IS NULL e IS NOT NULL y las funciones COALESCE, ISNULL e IFNULL."
+---
+
+> **NULL** es un valor especial de SQL que indica la ausencia de datos o un valor desconocido.
+
+## Particularidades de NULL:
+
+- `NULL` no equivale a una cadena vacía ni a cero.
+- La aritmética, las comparaciones y la mayoría de las funciones con `NULL` devuelven `NULL`: `5 + NULL` es `NULL`.
+- La comparación `NULL = NULL` también devuelve `NULL`, no `true`: no se sabe si dos valores desconocidos son iguales. Por eso `WHERE campo = NULL` no encuentra ninguna fila; para comprobarlo necesitas `IS NULL`.
+- Los operadores lógicos son la excepción: `NULL OR true` devuelve `true` y `NULL AND false` devuelve `false`.
+
+## Trabajar con NULL
+
+Para comprobar si un valor es `NULL` se usa el operador `IS NULL` o `IS NOT NULL`.
+
+```sql
+-- Buscar registros con fecha de nacimiento desconocida
+SELECT * FROM employees WHERE birth_date IS NULL;
+
+-- Buscar registros con fecha de nacimiento conocida
+SELECT * FROM employees WHERE birth_date IS NOT NULL;
+```
+
+## Funciones para trabajar con NULL
+
+- <a href="https://sql-academy.org/es/handbook/COALESCE" target="_blank">
+    **COALESCE**
+  </a>
+
+    Devuelve el primer elemento de la lista que no sea `NULL`.
+
+    ```sql
+    COALESCE(val1[, val2, ...., val_n])
+    ```
+
+- <a href="https://sql-academy.org/es/handbook/ISNULL" target="_blank">
+    **ISNULL**
+  </a>
+
+    Devuelve 1 o 0 según la expresión sea o no `NULL`.
+
+    ```sql
+    ISNULL(value)
+    ```
+
+- <a href="https://sql-academy.org/es/handbook/IFNULL" target="_blank">
+    **IFNULL**
+  </a>
+
+    Devuelve el valor pasado como primer argumento si no es `NULL`. En caso contrario,
+    devuelve el valor pasado como segundo argumento.
+
+    ```sql
+    IFNULL(value, alternative_value)
+    ```
+
+Tienes un análisis detallado del tema con ejemplos en el artículo [«COALESCE en SQL: sustituir NULL y combinarlo con NULLIF»](https://sql-academy.org/es/blog/sql-coalesce).

@@ -1,0 +1,32 @@
+---
+meta:
+    title: "¿Qué son los triggers en SQL?"
+    description: "Los triggers en SQL son procedimientos que se ejecutan automáticamente en operaciones INSERT, UPDATE o DELETE. Conoce los tipos de triggers y su uso en las bases de datos."
+---
+
+> Un **trigger** es un procedimiento almacenado que se ejecuta automáticamente cuando se produce un determinado
+> evento en la base de datos, como `INSERT`, `UPDATE` o `DELETE` sobre una tabla concreta.
+
+## Tipos de triggers:
+
+- Triggers DML: reaccionan a las operaciones `INSERT`, `UPDATE` y `DELETE`.
+- Triggers DDL: reaccionan a las operaciones `CREATE`, `ALTER` y `DROP`.
+- Triggers a nivel de fila o de sentencia.
+
+## Ventajas de los triggers:
+
+- Automatización de comprobaciones y restricciones.
+- Registro de los cambios.
+- Mantenimiento de la integridad de los datos.
+
+## Ejemplo de creación de un trigger:
+
+```sql
+CREATE TRIGGER trg_after_insert_employee
+AFTER INSERT ON employees
+FOR EACH ROW
+BEGIN
+    INSERT INTO audit_log (employee_id, action, action_time)
+    VALUES (NEW.id, 'INSERT', NOW());
+END;
+```

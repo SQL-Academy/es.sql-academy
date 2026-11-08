@@ -1,0 +1,24 @@
+---
+meta:
+    title: "¿Qué es JOIN y qué tipos de JOIN conoces?"
+    description: "JOIN en SQL combina datos de varias tablas. Conoce los tipos de JOIN: INNER, LEFT, RIGHT, FULL y CROSS JOIN para trabajar con bases de datos de forma eficiente."
+---
+
+> JOIN es una operación de SQL que te permite combinar filas de dos o más tablas a partir de las columnas que las relacionan.
+
+## Tipos de JOIN:
+
+- `INNER JOIN`:\
+  Devuelve los registros que tienen valores coincidentes en ambas tablas.
+
+- `LEFT JOIN (o LEFT OUTER JOIN)`:\
+  Devuelve todos los registros de la tabla izquierda y los registros coincidentes de la tabla derecha. Si no hay coincidencia, devuelve `NULL` para la tabla derecha.
+
+- `RIGHT JOIN (o RIGHT OUTER JOIN)`:\
+  Devuelve todos los registros de la tabla derecha y los registros coincidentes de la tabla izquierda. Si no hay coincidencia, devuelve `NULL` para la tabla izquierda.
+
+- `FULL OUTER JOIN`:\
+  Devuelve todos los registros cuando hay coincidencia en cualquiera de las tablas.
+
+- `CROSS JOIN`:\
+  Realiza el producto cartesiano de dos tablas, combinando cada fila de la primera tabla con cada fila de la segunda.

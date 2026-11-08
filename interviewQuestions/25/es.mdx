@@ -1,0 +1,41 @@
+---
+meta:
+    title: "Explica las sentencias de transacción COMMIT y ROLLBACK"
+    description: "COMMIT confirma la transacción y hace permanentes los cambios; ROLLBACK los deshace y devuelve la base de datos a su estado inicial. Descubre cómo gestionar transacciones."
+---
+
+## COMMIT
+
+- Confirma la transacción actual.
+- Todos los cambios hechos en la transacción pasan a ser permanentes y visibles para otros usuarios.
+- Después de COMMIT ya no se pueden deshacer los cambios.
+
+```sql
+BEGIN TRANSACTION;
+
+UPDATE accounts SET balance = balance - 100 WHERE account_id = 1;
+UPDATE accounts SET balance = balance + 100 WHERE account_id = 2;
+
+COMMIT;
+```
+
+## ROLLBACK
+
+- Cancela la transacción actual.
+- Se deshacen todos los cambios hechos en la transacción.
+- La base de datos vuelve al estado que tenía antes de empezar la transacción.
+
+```sql
+BEGIN TRANSACTION;
+
+DELETE FROM orders WHERE order_date < '2022-01-01';
+
+-- Si cambias de opinión
+ROLLBACK;
+```
+
+## Uso en la gestión de transacciones:
+
+- `BEGIN TRANSACTION` o `START TRANSACTION`: inicia la transacción.
+- `COMMIT`: confirma la transacción.
+- `ROLLBACK`: deshace la transacción.

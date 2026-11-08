@@ -1,0 +1,52 @@
+---
+meta:
+    title: "Explica el concepto de normalización y sus ventajas"
+    description: "La normalización en SQL reduce la redundancia de datos y mejora la integridad de la base de datos. Conoce las formas normales y las ventajas de este proceso."
+---
+
+> La normalización es el proceso de organizar la estructura de una base de datos para reducir la redundancia de datos y garantizar su integridad.
+
+## Objetivos principales de la normalización:
+
+- Eliminar la redundancia: evita que los datos se dupliquen.
+- Mejorar la integridad de los datos: minimiza la probabilidad de que los datos queden inconsistentes.
+- Facilitar el mantenimiento y la actualización: hace que la estructura de la base de datos sea más flexible y comprensible.
+
+## Formas normales principales
+
+- Primera forma normal (1FN): todas las columnas contienen valores atómicos (indivisibles).
+- Segunda forma normal (2FN): cumple la 1FN y todas las columnas que no son clave dependen de la clave primaria completa.
+- Tercera forma normal (3FN): cumple la 2FN y no hay dependencias transitivas entre columnas que no son clave.
+
+## Ejemplo
+
+**Antes de la normalización:**
+
+| StudentID | StudentName | CourseID | CourseName  |
+| --------- | ----------- | -------- | ----------- |
+| 1         | Juan        | 101      | Matemáticas |
+| 1         | Juan        | 102      | Música      |
+
+**Después de la normalización:**
+
+Tabla Students
+
+| StudentID | StudentName |
+| --------- | ----------- |
+| 1         | Juan        |
+
+Tabla Courses
+
+| CourseID | CourseName  |
+| -------- | ----------- |
+| 101      | Matemáticas |
+| 102      | Música      |
+
+Tabla Enrollments
+
+| StudentID | CourseID |
+| --------- | -------- |
+| 1         | 101      |
+| 1         | 102      |
+
+Tienes un análisis detallado del tema con ejemplos en el artículo [«Normalización de bases de datos: las formas normales explicadas de forma sencilla»](https://sql-academy.org/es/blog/database-normalization).

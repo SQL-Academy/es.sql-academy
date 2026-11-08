@@ -1,0 +1,35 @@
+---
+meta:
+    title: "Explica la diferencia entre WHERE y HAVING"
+    description: "Diferencia entre WHERE y HAVING en SQL: WHERE filtra los datos antes de agrupar y HAVING, después. Descubre cuándo y cómo usar estas cláusulas."
+---
+
+## WHERE
+
+- Filtra filas **antes** de agrupar los datos.
+- No puede usar funciones de agregación (`SUM()`, `COUNT()`, `AVG()`, etc.).
+- Se aplica a registros individuales de la tabla.
+
+Ejemplo:
+
+```sql
+SELECT department_id, COUNT(*)
+FROM employees
+WHERE salary > 50000
+GROUP BY department_id;
+```
+
+## HAVING
+
+- Filtra grupos de filas después de agrupar los datos.
+- Puede usar funciones de agregación.
+- Se aplica a los resultados de `GROUP BY`.
+
+Ejemplo:
+
+```sql
+SELECT department_id, COUNT(*) AS num_employees
+FROM employees
+GROUP BY department_id
+HAVING COUNT(*) > 5;
+```

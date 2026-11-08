@@ -1,0 +1,67 @@
+---
+meta:
+    title: "¿Cómo se hace una copia de seguridad de una base de datos y cómo se restaura?"
+    description: "Copia de seguridad y restauración de bases de datos en MySQL y PostgreSQL con las utilidades mysqldump y pg_dump. Descubre cómo proteger tus datos con copias de seguridad periódicas."
+---
+
+Hacer copias de seguridad de una base de datos y restaurarlas son operaciones críticas para
+mantener los datos a salvo y poder recuperarlos en caso de fallo o pérdida.
+
+## Cómo hacer una copia de seguridad de una base de datos:
+
+Los métodos de copia de seguridad dependen del sistema de gestión de bases de datos (SGBD) que uses.
+
+A continuación tienes ejemplos para algunos SGBD populares.
+
+### MySQL
+
+Copia de seguridad con la utilidad `mysqldump`:
+
+```bash
+mysqldump -u username -p mydatabase > backup.sql
+```
+
+- `username`: nombre de usuario de la base de datos.
+- `mydatabase`: nombre de la base de datos que quieres copiar.
+- `backup.sql`: archivo en el que se guardará la copia de seguridad.
+
+### PostgreSQL
+
+Copia de seguridad con la utilidad `pg_dump`:
+
+```bash
+pg_dump -U username mydatabase > backup.sql
+```
+
+- `-U username`: nombre de usuario de la base de datos.
+- `mydatabase`: nombre de la base de datos.
+- `backup.sql`: archivo de salida de la copia de seguridad.
+
+## Cómo restaurar una base de datos a partir de una copia de seguridad:
+
+### MySQL
+
+Restaurar la base de datos a partir del archivo `backup.sql`:
+
+```bash
+mysql -u username -p mydatabase < backup.sql
+```
+
+### PostgreSQL
+
+Restaurar la base de datos con la utilidad `psql`:
+
+```bash
+psql -U username mydatabase < backup.sql
+```
+
+## Recomendaciones
+
+- **Permisos de acceso**\
+  Asegúrate de tener los permisos necesarios para hacer copias de seguridad y restauraciones.
+- **Periodicidad**\
+  Configura copias de seguridad automáticas y periódicas para minimizar el riesgo de perder datos.
+- **Almacenamiento de las copias**\
+  Guarda las copias de seguridad en un lugar seguro y fiable, preferiblemente fuera del servidor principal.
+- **Pruebas**\
+  Comprueba de vez en cuando las copias de seguridad restaurándolas en un servidor de pruebas para asegurarte de que están íntegras y funcionan.

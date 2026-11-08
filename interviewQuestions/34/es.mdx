@@ -1,0 +1,51 @@
+---
+meta:
+    title: "Explica la diferencia entre DELETE, TRUNCATE y DROP"
+    description: "DELETE elimina los registros seleccionados, TRUNCATE vacía toda la tabla conservando su estructura y DROP elimina la tabla por completo. Descubre las diferencias clave entre estos comandos."
+---
+
+## DELETE
+
+- Elimina los registros seleccionados de una tabla.
+- Puedes usar la condición `WHERE` para eliminar registros concretos.
+- La operación se registra fila a fila en el log de transacciones.
+- Se disparan los triggers `ON DELETE`.
+
+### Sintaxis
+
+```sql
+DELETE FROM table_name [WHERE condition];
+```
+
+## TRUNCATE
+
+- Elimina todos los datos de la tabla sin posibilidad de recuperarlos.
+- No se puede usar `WHERE`.
+- Es más rápido porque no registra la eliminación de cada fila.
+- Reinicia los identificadores de autoincremento.
+- Los triggers no se disparan.
+
+### Sintaxis
+
+```sql
+TRUNCATE TABLE table_name;
+```
+
+## DROP
+
+- Elimina la tabla entera junto con sus datos, estructura, índices y restricciones.
+- La acción es irreversible.
+
+### Sintaxis
+
+```sql
+DROP TABLE table_name;
+```
+
+## Cómo elegir entre los comandos
+
+- `DELETE` se usa cuando necesitas eliminar registros concretos.
+- `TRUNCATE` se usa para eliminar rápidamente todos los datos de una tabla conservando su estructura.
+- `DROP` se usa para eliminar por completo una tabla de la base de datos.
+
+Tienes un análisis detallado del tema con ejemplos en el artículo [«TRUNCATE, DELETE y DROP: en qué se diferencian y cuál elegir»](https://sql-academy.org/es/blog/sql-truncate-delete-drop).

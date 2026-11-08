@@ -1,0 +1,32 @@
+---
+meta:
+    title: "Explica la diferencia entre UNION y UNION ALL"
+    description: "UNION en SQL combina los resultados de varias consultas eliminando duplicados; UNION ALL conserva los duplicados y es más rápido. Descubre las diferencias clave."
+---
+
+## UNION:
+
+- Combina los resultados de dos o más consultas `SELECT`.
+- Elimina los duplicados del resultado combinado.
+
+Sintaxis
+
+```sql
+SELECT column_list FROM table1
+UNION
+SELECT column_list FROM table2;
+```
+
+## UNION ALL:
+
+- Combina los resultados de dos o más consultas `SELECT`.
+- Conserva los duplicados en el resultado combinado.
+- Es más rápido, porque no hace la operación adicional de eliminar duplicados.
+
+Sintaxis
+
+```sql
+SELECT column_list FROM table1
+UNION ALL
+SELECT column_list FROM table2;
+```

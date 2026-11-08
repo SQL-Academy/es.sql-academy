@@ -1,0 +1,27 @@
+---
+meta:
+    title: "¿Qué es un índice y cómo afecta al rendimiento?"
+    description: "Un índice en SQL acelera la lectura de datos, pero puede ralentizar las operaciones de escritura. Descubre cómo influyen los índices en el rendimiento y cuáles son sus ventajas."
+---
+
+> Un **índice** es una estructura de datos especial que acelera las operaciones de lectura de datos de una tabla creando punteros a esos datos.
+
+Los índices aceleran las operaciones de lectura, pero pueden ralentizar las de escritura (inserción, actualización, eliminación),
+porque hay que actualizar los índices cada vez que cambian los datos.
+
+## Ventajas de los índices:
+
+- Ejecución más rápida de las operaciones `SELECT`.
+- Mejor rendimiento al ordenar y buscar datos.
+
+## Desventajas de los índices:
+
+- Espacio adicional en disco.
+- Operaciones `INSERT`, `UPDATE` y `DELETE` más lentas.
+
+## Ejemplo de creación de un índice:
+
+```sql
+-- Crear un índice sobre la columna name de la tabla employees
+CREATE INDEX idx_employees_name ON employees(name);
+```

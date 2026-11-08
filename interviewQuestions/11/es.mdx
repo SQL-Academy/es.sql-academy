@@ -1,0 +1,31 @@
+---
+meta:
+    title: "¿Qué es una transacción y qué propiedades tiene (ACID)?"
+    description: "Una transacción en SQL es una secuencia de operaciones con las propiedades ACID: atomicidad, consistencia, aislamiento y durabilidad. Descubre qué significa cada una."
+---
+
+> Una **transacción** es una secuencia de operaciones que se ejecutan como una única acción lógica: o se ejecuta por completo, o se deshace por completo.
+
+## Propiedades de las transacciones (ACID):
+
+**Atomicidad (Atomicity):**
+
+- La transacción se ejecuta por completo o no se ejecuta en absoluto.
+- Si se produce un fallo, se deshacen todos los cambios.
+
+**Consistencia (Consistency):**
+
+- La transacción lleva la base de datos de un estado consistente a otro.
+- Se respetan todas las reglas y restricciones de la base de datos.
+
+**Aislamiento (Isolation):**
+
+- Los resultados de la transacción no son visibles para otras transacciones hasta que termina.
+- Evita que las transacciones paralelas se influyan entre sí.
+
+**Durabilidad (Durability):**
+
+- Una vez que la transacción termina con éxito, sus resultados se conservan incluso si el sistema falla.
+- Los cambios se escriben en un almacenamiento persistente.
+
+Tienes un análisis detallado del tema con ejemplos en el artículo [«ACID sin complicaciones: las 4 propiedades de las transacciones»](https://sql-academy.org/es/blog/sql-acid).

@@ -1,0 +1,29 @@
+---
+meta:
+    title: "Explica qué es una VIEW y cuáles son sus ventajas"
+    description: "Una VIEW en SQL es una tabla virtual basada en una consulta. Descubre cómo las vistas simplifican las consultas, aumentan la seguridad y ayudan a mantener la integridad de los datos."
+---
+
+> Una **VIEW (vista)** es una tabla virtual basada en el resultado de una consulta SQL. La vista no almacena datos por sí misma, sino que ofrece una forma concreta de ver los datos de una o varias tablas.
+
+## Ventajas de una VIEW:
+
+- **Simplificar consultas complejas**: te permite guardar una consulta complicada y usarla como si fuera una tabla sencilla.
+- **Seguridad**: da a los usuarios acceso solo a ciertos datos y oculta el resto.
+- **Vistas actualizables**: en algunos casos se pueden actualizar los datos a través de la vista.
+- **Mantenimiento de la integridad de los datos**: puede contener datos de varias tablas combinados de una forma determinada.
+
+## Ejemplo de creación de una VIEW:
+
+```sql
+CREATE VIEW employee_details AS
+SELECT e.id, e.name, d.name AS department, e.salary
+FROM employees e
+JOIN departments d ON e.department_id = d.id;
+```
+
+## Uso de una VIEW:
+
+```sql
+SELECT * FROM employee_details WHERE salary > 50000;
+```

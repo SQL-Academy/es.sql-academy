@@ -1,0 +1,32 @@
+---
+meta:
+    title: "¿Qué es una subconsulta correlacionada?"
+    description: "Una subconsulta correlacionada en SQL se ejecuta para cada fila de la consulta externa usando sus valores. Descubre cómo y cuándo usar las subconsultas correlacionadas."
+---
+
+> Una **subconsulta correlacionada** es una subconsulta que depende de la consulta externa.
+> Se ejecuta para cada fila de la consulta externa usando los valores de esa fila.
+
+## Particularidades
+
+- La subconsulta hace referencia a columnas de la consulta externa.
+- Puede ser menos eficiente porque se ejecuta muchas veces.
+
+## Ejemplo
+
+Tenemos las tablas `employees` y `departments`.
+
+```sql
+SELECT e.name, e.salary
+FROM employees e
+WHERE e.salary > (
+    SELECT AVG(salary)
+    FROM employees
+    WHERE department_id = e.department_id
+);
+```
+
+- Aquí la subconsulta calcula el salario medio del departamento de cada empleado.
+- La consulta principal selecciona a los empleados cuyo salario supera la media de su departamento.
+
+Tienes más información sobre las subconsultas correlacionadas <a href="https://sql-academy.org/es/guide/correlated-subqueries" target="_blank">en nuestro curso</a>.

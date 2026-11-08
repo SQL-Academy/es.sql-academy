@@ -1,0 +1,61 @@
+---
+meta:
+    title: "Explica la diferencia entre INNER JOIN y OUTER JOIN"
+    description: "INNER JOIN devuelve solo los registros coincidentes de ambas tablas, mientras que OUTER JOIN incluye todos los registros aunque no haya coincidencias. Descubre las diferencias clave."
+---
+
+## INNER JOIN:
+
+- Devuelve solo los registros que tienen valores coincidentes en las dos tablas combinadas.
+- Si no hay coincidencia, el registro no entra en el resultado.
+
+Ejemplo:
+
+```sql
+SELECT *
+FROM employees e
+INNER JOIN departments d ON e.department_id = d.id;
+```
+
+## OUTER JOIN:
+
+- Devuelve los registros que tienen coincidencias y también los registros de una de las tablas que no las tienen.
+
+### Tipos de OUTER JOIN:
+
+**LEFT OUTER JOIN (LEFT JOIN):**
+
+- Devuelve todos los registros de la tabla izquierda y los registros coincidentes de la tabla derecha.
+- Si no hay coincidencia, las columnas de la tabla derecha serán `NULL`.
+
+Ejemplo:
+
+```sql
+SELECT *
+FROM employees e
+LEFT JOIN departments d ON e.department_id = d.id;
+```
+
+**RIGHT OUTER JOIN (RIGHT JOIN):**
+
+- Devuelve todos los registros de la tabla derecha y los registros coincidentes de la tabla izquierda.
+- Si no hay coincidencia, las columnas de la tabla izquierda serán `NULL`.
+
+Ejemplo:
+
+```sql
+SELECT *
+FROM employees e
+RIGHT JOIN departments d ON e.department_id = d.id;
+```
+
+**FULL OUTER JOIN (FULL JOIN):**
+
+- Devuelve todos los registros cuando hay coincidencia en cualquiera de las tablas.
+- Si no hay coincidencia, las columnas correspondientes serán `NULL`.
+
+```sql
+SELECT *
+FROM employees e
+FULL OUTER JOIN departments d ON e.department_id = d.id;
+```

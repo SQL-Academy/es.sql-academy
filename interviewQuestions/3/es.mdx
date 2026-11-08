@@ -1,0 +1,35 @@
+---
+meta:
+    title: "¿Qué son la clave primaria y la clave foránea?"
+    description: "La clave primaria es el identificador único de un registro; la clave foránea relaciona tablas y mantiene la integridad de los datos en la base de datos."
+---
+
+## Clave primaria (PRIMARY KEY):
+
+- Identificador único de un registro en la tabla.
+- No admite duplicados ni valores `NULL`.
+- Puede estar formada por una o varias columnas (clave compuesta).
+
+```sql
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    age INT
+);
+```
+
+## Clave foránea (FOREIGN KEY):
+
+- Una columna o un conjunto de columnas que hacen referencia a la clave primaria de otra tabla.
+- Garantiza la integridad referencial entre tablas.
+- Permite relacionar registros de tablas distintas.
+
+```sql
+CREATE TABLE enrollments (
+    enrollment_id INT PRIMARY KEY,
+    student_id INT,
+    course_id INT,
+    FOREIGN KEY (student_id) REFERENCES students(student_id),
+    FOREIGN KEY (course_id) REFERENCES courses(course_id)
+);
+```

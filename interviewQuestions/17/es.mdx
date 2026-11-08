@@ -1,0 +1,52 @@
+---
+meta:
+    title: "¿Qué es un procedimiento almacenado y en qué se diferencia de una función?"
+    description: "Un procedimiento almacenado ejecuta un conjunto de comandos SQL, mientras que una función devuelve un valor y se puede usar en las consultas. Descubre las diferencias clave entre ambos."
+---
+
+## Procedimiento almacenado (Stored Procedure):
+
+- Conjunto de comandos SQL guardados en el servidor para reutilizarlos.
+- Puede ejecutar operaciones `SELECT`, `INSERT`, `UPDATE` y `DELETE`.
+- Puede devolver varios conjuntos de resultados o no devolver nada.
+- Puede tener parámetros de entrada y de salida.
+- No se puede llamar dentro de una consulta SQL.
+
+Ejemplo de procedimiento almacenado:
+
+```sql
+CREATE PROCEDURE GetEmployeeByID(IN emp_id INT)
+BEGIN
+    SELECT * FROM employees WHERE id = emp_id;
+END;
+```
+
+Llamada al procedimiento:
+
+```sql
+CALL GetEmployeeByID(1);
+```
+
+## Función (Function):
+
+- Devuelve un único valor (función escalar) o una tabla (función de tabla).
+- Se puede usar en expresiones SQL (por ejemplo, en SELECT o WHERE).
+- Tiene que devolver un valor.
+- Normalmente se usa para cálculos y devuelve un resultado determinista.
+
+Ejemplo de función:
+
+```sql
+CREATE FUNCTION GetEmployeeSalary(emp_id INT) RETURNS DECIMAL(10,2)
+BEGIN
+    DECLARE salary DECIMAL(10,2);
+    SELECT e.salary INTO salary FROM employees e WHERE e.id = emp_id;
+    RETURN salary;
+END;
+```
+
+Uso de la función:
+
+```sql
+SELECT name, GetEmployeeSalary(id) FROM employees;
+```
