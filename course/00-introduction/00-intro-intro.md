@@ -52,7 +52,7 @@ Con una cuenta Premium obtienes:
 - pistas del asistente de IA y tareas de entrevistas reales en empresas líderes;
 - la posibilidad de emitir certificados a tu nombre.
 
-Premium dura 6 meses desde la fecha de pago. Todo el progreso que hayas acumulado antes de la compra se conserva y cuenta para los certificados. Cuando Premium caduca, tu cuenta vuelve a ser gratuita, pero conservas tu progreso y los certificados ya emitidos.
+Premium dura 3 o 12 meses desde la fecha de pago; el plazo se elige al comprar. Todo el progreso que hayas acumulado antes de la compra se conserva y cuenta para los certificados. Cuando Premium caduca, tu cuenta vuelve a ser gratuita, pero conservas tu progreso y los certificados ya emitidos.
 
 Al comprar Premium, además, apoyas el desarrollo de SQL Academy y nos ayudas a crear nuevos materiales de aprendizaje y nuevas funciones.
 
