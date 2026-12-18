@@ -62,9 +62,9 @@ El certificado de la Práctica SQL acredita que no solo has estudiado la teoría
 
 El certificado estará disponible cuando hayas resuelto por tu cuenta 40 tareas en la **<a href="https://sql-academy.org/es/trainer" target="_blank">Práctica SQL</a>**. Las tareas en las que hayas consultado la solución no cuentan.
 
-Puedes ver cuántas tareas has resuelto por tu cuenta en la barra de progreso de la Práctica SQL.
+Puedes ver cuántas tareas has resuelto por tu cuenta en el bloque «Camino al certificado» de la Práctica SQL.
 
-![Barra de progreso hasta el certificado](https://sql-academy.org/static/guidePage/intro-intro/progress_bar_es.jpg)
+![Bloque «Camino al certificado» en la Práctica SQL](https://sql-academy.org/static/guidePage/intro-intro/progress_bar_es.jpg)
 
 Puedes abrir el certificado por su enlace público o descargarlo en PDF. Una vez emitido, se queda para siempre en tu perfil, incluso cuando caduque tu cuenta Premium.
 
